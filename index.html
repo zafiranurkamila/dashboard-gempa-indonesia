@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peta Guncangan — Gempa Bumi Indonesia 2024–2026</title>
+<meta name="description" content="Laporan visual interaktif 2.373 kejadian gempa bumi magnitudo 4,5 ke atas di wilayah Indonesia, berdasarkan katalog USGS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ======================= HERO GLOBE ======================= -->
+<header class="hero">
+  <div class="hero-in">
+    <p class="hero-kicker">Laporan Visual Kegempaan Indonesia</p>
+
+    <h1 class="wordmark" aria-label="Gempa — Peta Guncangan Indonesia 2024 sampai 2026">
+      <span aria-hidden="true">GE</span>
+      <span class="globe-slot"><canvas id="globe"></canvas></span>
+      <span aria-hidden="true">PA</span>
+    </h1>
+
+
+    <div class="globe-kartu" id="globe-kartu">
+      <div class="gk-head">
+        <span class="gk-label">Sedang disorot</span>
+        <h2 id="gk-nama">Maluku</h2>
+      </div>
+      <dl>
+        <div><dt>Kejadian</dt><dd id="gk-jumlah">0</dd></div>
+        <div><dt>Porsi nasional</dt><dd id="gk-persen">0%</dd></div>
+        <div><dt>Magnitudo terbesar</dt><dd id="gk-mag">0</dd></div>
+      </dl>
+    </div>
+  </div>
+
+
+  <svg class="hero-penunjuk" id="hero-penunjuk" aria-hidden="true">
+    <path id="penunjuk-garis" />
+    <circle id="penunjuk-titik" r="4.5" />
+  </svg>
+
+  <p class="hero-hint">Seret bola bumi untuk memutarnya sendiri</p>
+</header>
+
+<main class="wrap">
+
+  <!-- ======================= LEDE ======================= -->
+  <section class="lede">
+    <p class="kicker">Peta Guncangan</p>
+    <p class="standfirst">
+      Sepanjang 2024 hingga 2026, katalog USGS mencatat <strong><span class="ang" data-ang="2373" data-dec="0">0</span> gempa bumi</strong> bermagnitudo
+      4,5 ke atas di wilayah Indonesia &mdash; rata-rata lebih dari dua kejadian setiap hari.
+      Halaman ini membedah sebarannya: di mana paling sering terjadi, kapan memuncak,
+      seberapa dalam pusatnya, dan apakah gempa yang dalam benar-benar lebih kuat.
+    </p>
+    <p class="byline">
+      Kelompok 5, Fakultas Informatika, Telkom University<br>
+      Data per 12 Desember 2026, bersumber dari
+      <a href="https://earthquake.usgs.gov/fdsnws/event/1/" target="_blank" rel="noopener">USGS Earthquake Catalog</a>
+    </p>
+  </section>
+
+  <!-- ======================= ANGKA KUNCI ======================= -->
+  <section class="statstrip" aria-label="Ringkasan angka">
+    <div class="stat">
+      <span class="stat-num" data-kpi="total" data-dec="0">0</span>
+      <span class="stat-lab">Kejadian tercatat</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" data-kpi="maxmag" data-dec="1">0</span>
+      <span class="stat-lab">Magnitudo terbesar</span>
+      <span class="stat-sub" id="kpi-maxmag-note">&mdash;</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" data-kpi="avgmag" data-dec="2">0</span>
+      <span class="stat-lab">Rata-rata magnitudo</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" data-kpi="dangkal" data-dec="0">0</span>
+      <span class="stat-lab">Gempa dangkal</span>
+      <span class="stat-sub">pusat &lt; 70 km</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" data-kpi="avgdep" data-dec="1">0</span>
+      <span class="stat-lab">Kedalaman rata-rata</span>
+      <span class="stat-sub">kilometer</span>
+    </div>
+  </section>
+
+  <!-- ======================= KONTROL ======================= -->
+  <section class="controls" aria-label="Penyaring data">
+    <p class="controls-note">Saring data &mdash; seluruh grafik di bawah ikut menyesuaikan</p>
+    <div class="controls-row">
+      <div class="field">
+        <label id="label-f-wilayah" for="f-wilayah">Wilayah</label>
+        <select id="f-wilayah"></select>
+      </div>
+      <div class="field">
+        <label id="label-f-tahun" for="f-tahun">Tahun</label>
+        <select id="f-tahun"></select>
+      </div>
+      <div class="field field-range">
+        <label for="f-mag">Magnitudo minimum <span class="mono" id="f-mag-val">4,5</span></label>
+        <input type="range" id="f-mag" min="4.5" max="7.0" step="0.1" value="4.5">
+        <div class="range-ends"><span>4,5</span><span>7,0</span></div>
+      </div>
+      <button id="f-reset" class="reset" type="button">Atur ulang</button>
+    </div>
+  </section>
+
+  <!-- ======================= FIGUR 1 ======================= -->
+  <section class="figure">
+    <div class="fig-head">
+      <span class="fig-no">Gambar 1</span>
+      <h2>Maluku menanggung hampir separuh guncangan</h2>
+      <p class="fig-dek">Jumlah kejadian gempa menurut gugus kepulauan. Arahkan kursor atau ketuk batang untuk melihat angka dan persentasenya.</p>
+    </div>
+    <div class="chart-box tall"><canvas id="chartWilayah"></canvas></div>
+    <p class="fig-note" id="ins-wilayah"></p>
+  </section>
+
+  <!-- ======================= FIGUR 2 ======================= -->
+  <section class="figure">
+    <div class="fig-head">
+      <span class="fig-no">Gambar 2</span>
+      <h2>Aktivitas tidak merata sepanjang bulan</h2>
+      <p class="fig-dek">Jumlah kejadian per bulan pada tiga ambang kekuatan. Klik nama seri pada legenda untuk menyembunyikan atau memunculkannya kembali.</p>
+    </div>
+    <div class="chart-box tall"><canvas id="chartTren"></canvas></div>
+    <p class="fig-note" id="ins-tren"></p>
+  </section>
+
+  <!-- ======================= FIGUR 3 & 4 ======================= -->
+  <div class="duo">
+    <section class="figure">
+      <div class="fig-head">
+        <span class="fig-no">Gambar 3</span>
+        <h2>Mayoritas pusatnya dangkal</h2>
+        <p class="fig-dek">Proporsi gempa menurut kedalaman hiposentrum.</p>
+      </div>
+      <div class="chart-box"><canvas id="chartKedalaman"></canvas></div>
+      <p class="fig-note" id="ins-kedalaman"></p>
+    </section>
+
+    <section class="figure">
+      <div class="fig-head">
+        <span class="fig-no">Gambar 4</span>
+        <h2>Lebih dalam bukan berarti lebih kuat</h2>
+        <p class="fig-dek">Setiap titik mewakili satu kejadian gempa.</p>
+      </div>
+      <div class="chart-box"><canvas id="chartScatter"></canvas></div>
+      <p class="fig-note" id="ins-scatter"></p>
+    </section>
+  </div>
+
+  <!-- ======================= TABEL ======================= -->
+  <section class="figure">
+    <div class="fig-head">
+      <span class="fig-no">Tabel 1</span>
+      <h2>Sepuluh guncangan terkuat</h2>
+      <p class="fig-dek">Mengikuti penyaring yang sedang aktif, diurutkan dari magnitudo terbesar.</p>
+    </div>
+    <div class="table-scroll">
+      <table id="tabel-top">
+        <thead>
+          <tr>
+            <th class="col-no">No.</th>
+            <th>Tanggal</th>
+            <th>Lokasi</th>
+            <th>Wilayah</th>
+            <th class="num">Magnitudo</th>
+            <th class="num">Kedalaman&nbsp;(km)</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ======================= CATATAN DATA ======================= -->
+  <section class="colophon">
+    <h2>Catatan data &amp; metode</h2>
+    <dl>
+      <dt>Dataset</dt>
+      <dd>USGS Earthquake Catalog, diakses melalui FDSN Event Web Service
+          (<a href="https://earthquake.usgs.gov/fdsnws/event/1/" target="_blank" rel="noopener">earthquake.usgs.gov/fdsnws/event/1/</a>).</dd>
+
+      <dt>Parameter unduhan</dt>
+      <dd>Magnitudo minimum 4,5; kotak wilayah 94,5&deg;&ndash;141,5&deg; BT dan 11,5&deg; LS &ndash; 6,5&deg; LU;
+          rentang waktu 1 Januari 2024 sampai 12 Desember 2026.</dd>
+
+      <dt>Jumlah baris</dt>
+      <dd>2.373 kejadian, setelah 777 kejadian di luar wilayah Indonesia (Filipina, Timor Leste,
+          Papua Nugini, Palau, Malaysia) yang ikut terjaring kotak wilayah dikeluarkan secara manual.</dd>
+
+      <dt>Variabel</dt>
+      <dd>Magnitudo, kedalaman hiposentrum (km), lintang, bujur, tanggal kejadian (UTC),
+          nama lokasi, dan gugus kepulauan.</dd>
+
+      <dt>Keterbatasan</dt>
+      <dd>Gugus kepulauan diturunkan dari koordinat lintang&ndash;bujur, bukan dari batas administratif resmi,
+          sehingga kejadian di perairan perbatasan dapat masuk ke gugus terdekat. Magnitudo berasal dari
+          beberapa skala pengukuran USGS (mb, mww, mwb) yang digunakan apa adanya tanpa konversi.</dd>
+    </dl>
+  </section>
+
+</main>
+
+<footer class="colofoot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-judul">Peta Guncangan</p>
+        <p class="foot-mk">
+          Proyek Akhir CAK4XBB3 Visualisasi Data<br>
+          Fakultas Informatika, Telkom University
+        </p>
+      </div>
+
+      <div>
+        <p class="foot-label">Kelompok 5</p>
+        <ul class="foot-anggota">
+          <li><span>Daniandra Prayudisty Ilham</span><span class="nim">103012300052</span></li>
+          <li><span>Celsyka Zahra Sabila</span><span class="nim">103012300144</span></li>
+          <li><span>Zafira Nur Kamila</span><span class="nim">103012330195</span></li>
+          <li><span>Ainun Widyah Astanti</span><span class="nim">103012300101</span></li>
+          <li><span>Safira</span><span class="nim">103012330038</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-kaki">
+      <span>Data USGS Earthquake Catalog</span>
+      <span>HTML, CSS, JavaScript, Chart.js</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="data.js"></script>
+<script src="land.js"></script>
+<script src="globe.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

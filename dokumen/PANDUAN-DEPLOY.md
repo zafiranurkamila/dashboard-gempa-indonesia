@@ -1,10 +1,9 @@
-# Panduan GitHub + Vercel — Kelompok 5
+# Panduan GitHub + Vercel: Kelompok 5
 
 Dikerjakan oleh salah satu anggota saja, sisanya cukup jadi collaborator.
 
----
 
-## Bagian 1 — Naikkan ke GitHub
+## Bagian 1: Naikkan ke GitHub
 
 ### 1. Buat repository
 
@@ -61,9 +60,8 @@ Ini penting supaya terlihat bahwa proyek dikerjakan bersama.
 
 > **Catatan:** commit dibuat atas nama akun GitHub kalian sendiri. Tidak ada contributor lain yang ikut tercatat.
 
----
 
-## Bagian 2 — Deploy ke Vercel
+## Bagian 2: Deploy ke Vercel
 
 1. Buka https://vercel.com → **Sign Up** → **Continue with GitHub**.
 2. Di dashboard Vercel, klik **Add New...** → **Project**.
@@ -89,22 +87,20 @@ Project → **Settings** → **Domains** → ubah jadi misalnya:
 peta-guncangan-kelompok5.vercel.app
 ```
 
----
 
-## Bagian 3 — Wajib diuji sebelum presentasi
+## Bagian 3: Wajib diuji sebelum presentasi
 
-- [ ] Buka URL di **laptop** — keempat chart muncul
-- [ ] Buka URL di **HP memakai kuota, bukan WiFi kampus** — ini bukti benar-benar online
-- [ ] Coba **filter wilayah**, **filter tahun**, dan **slider magnitudo** — semua angka ikut berubah
-- [ ] **Hover/ketuk chart** — tooltip muncul
-- [ ] **Klik legenda** pada line chart — garis hilang lalu muncul lagi
+- [ ] Buka URL di **laptop**, keempat chart muncul
+- [ ] Buka URL di **HP memakai kuota, bukan WiFi kampus**, ini bukti benar-benar online
+- [ ] Coba **filter wilayah**, **filter tahun**, dan **slider magnitudo**, semua angka ikut berubah
+- [ ] **Hover/ketuk chart**, tooltip muncul
+- [ ] **Klik legenda** pada line chart, garis hilang lalu muncul lagi
 - [ ] Minta **satu teman di luar kelompok** membuka URL-nya
 
----
 
-## Bagian 4 — Jangan lupa diperbarui
+## Bagian 4: Jangan lupa diperbarui
 
-Setelah URL jadi, ganti teks `https://NAMA-PROYEK.vercel.app` dan `https://github.com/USERNAME/NAMA-REPO` di tiga berkas:
+Setelah URL jadi, ganti teks `https://NAMA-PROYEK.vercel.app` dan `https://github.com/zafiranurkamila/dashboard-gempa-indonesia` di tiga berkas:
 
 1. `README.md`
 2. `dokumen/LAPORAN.md`
@@ -118,7 +114,6 @@ git add . ; git commit -m "Perbarui URL dashboard" ; git push
 
 Vercel akan otomatis deploy ulang setiap kali ada push ke `main`.
 
----
 
 ## Checklist Pengumpulan
 
@@ -127,6 +122,6 @@ Vercel akan otomatis deploy ulang setiap kali ada push ke `main`.
 | Link URL dashboard | | Hari 14, harus live |
 | Repository GitHub publik | | Hari 14 pagi |
 | README.md | | sudah ada, tinggal isi URL |
-| Laporan PDF 4–6 halaman | | Hari 14 pagi ke LMS |
+| Laporan PDF 4 sampai 6 halaman | | Hari 14 pagi ke LMS |
 | Slide presentasi maks. 8 slide | | saat presentasi |
 | Lembar deklarasi AI + screenshot prompt | | menyatu di laporan |

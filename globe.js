@@ -1,5 +1,5 @@
 /* ===========================================================
-   Hero globe — proyeksi ortografis di atas <canvas>
+   Hero globe: proyeksi ortografis di atas <canvas>
    Titik merah = 2.373 episentrum gempa sungguhan dari data.js
    Garis pantai = Natural Earth 110m dari land.js
    Tanpa pustaka tambahan.

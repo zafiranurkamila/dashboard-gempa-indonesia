@@ -1,5 +1,5 @@
 # LAPORAN PROYEK AKHIR
-## Peta Guncangan — Dashboard Visualisasi Data Interaktif Gempa Bumi Indonesia 2024–2026
+## Peta Guncangan: Dashboard Visualisasi Data Interaktif Gempa Bumi Indonesia 2024 sampai 2026
 
 **Mata Kuliah:** CAK4XBB3 Visualisasi Data
 **Program Studi:** S1 Informatika, Fakultas Informatika, Telkom University
@@ -14,9 +14,8 @@
 | 5 | Safira | 103012330038 |
 
 **URL Dashboard:** https://NAMA-PROYEK.vercel.app
-**Repository GitHub:** https://github.com/USERNAME/NAMA-REPO
+**Repository GitHub:** https://github.com/zafiranurkamila/dashboard-gempa-indonesia
 
----
 
 ## 1. Pendahuluan
 
@@ -39,7 +38,6 @@ Dashboard ini dirancang untuk menjawab empat pertanyaan:
 3. **Seberapa dalam** pusat gempa pada umumnya?
 4. **Apakah gempa yang lebih dalam cenderung lebih kuat?**
 
----
 
 ## 2. Dataset
 
@@ -90,39 +88,38 @@ Kejadian di perairan Indonesia yang tidak menyebut nama negara (Laut Banda, Laut
 
 | Variabel | Tipe | Keterangan |
 |---|---|---|
-| `mag` | Numerik | Magnitudo gempa (4,5 – 7,8) |
-| `depth` | Numerik | Kedalaman hiposentrum dalam kilometer (1,0 – 609,2) |
+| `mag` | Numerik | Magnitudo gempa (4,5 sampai 7,8) |
+| `depth` | Numerik | Kedalaman hiposentrum dalam kilometer (1,0 sampai 609,2) |
 | `lat`, `lon` | Numerik | Koordinat episentrum |
 | `tanggal` | Tanggal | Waktu kejadian (UTC) |
 | `lokasi` | Teks | Nama lokasi relatif terhadap kota terdekat |
 | `wilayah` | Kategorik | Gugus kepulauan, diturunkan dari koordinat |
 | `tsunami` | Biner | Penanda peringatan tsunami USGS |
 
-Pengelompokan `wilayah` dilakukan dengan memetakan setiap pasangan lintang–bujur ke tujuh gugus kepulauan menggunakan batas koordinat sederhana. Data hasil olahan disimpan sebagai array JavaScript pada berkas `data.js` agar dashboard dapat berjalan sepenuhnya statis.
+Pengelompokan `wilayah` dilakukan dengan memetakan setiap pasangan lintang-bujur ke tujuh gugus kepulauan menggunakan batas koordinat sederhana. Data hasil olahan disimpan sebagai array JavaScript pada berkas `data.js` agar dashboard dapat berjalan sepenuhnya statis.
 
----
 
 ## 3. Visualisasi
 
 Dashboard memuat satu bola bumi interaktif pada bagian pembuka, empat chart, dan satu tabel dinamis. Keempat chart dibangun dengan Chart.js versi 4.4.1, sedangkan bola bumi digambar sendiri di atas elemen `<canvas>`.
 
-### 3.0 Pembuka — Bola Bumi Episentrum
+### 3.0 Pembuka: Bola Bumi Episentrum
 
 *[Sisipkan screenshot bagian pembuka]*
 
-**Yang ditampilkan:** seluruh 2.373 episentrum digambar sebagai titik merah di atas bola bumi, dengan ukuran titik mengikuti magnitudo. Bola bumi memakai **proyeksi ortografis** yang dihitung manual, bukan memakai pustaka pemetaan. Garis pantai diambil dari Natural Earth 110m, didekode sendiri dari format TopoJSON menjadi koordinat lintang–bujur.
+**Yang ditampilkan:** seluruh 2.373 episentrum digambar sebagai titik merah di atas bola bumi, dengan ukuran titik mengikuti magnitudo. Bola bumi memakai **proyeksi ortografis** yang dihitung manual, bukan memakai pustaka pemetaan. Garis pantai diambil dari Natural Earth 110m, didekode sendiri dari format TopoJSON menjadi koordinat lintang-bujur.
 
 Bola berpindah otomatis dari satu gugus kepulauan ke gugus berikutnya setiap beberapa detik. Gugus yang sedang disorot ditonjolkan dengan titik yang lebih terang, sementara gugus lain diredupkan, lalu dihubungkan garis penunjuk ke keterangan jumlah kejadian, porsi nasional, dan magnitudo terbesarnya. Pengguna juga dapat menyeret bola untuk memutarnya sendiri.
 
 **Insight:** bagian ini memperlihatkan sesuatu yang tidak tertangkap oleh keempat chart, yaitu **bentuk geografis sebaran gempa**. Titik-titik merah tidak tersebar acak, melainkan membentuk busur memanjang yang mengikuti garis palung dan batas lempeng, dari barat Sumatera, menyusuri selatan Jawa dan Nusa Tenggara, lalu membelok ke utara di Maluku. Pola busur inilah penjelasan visual mengapa Maluku mendominasi pada Gambar 1.
 
-### 3.1 Gambar 1 — Bar Chart: Jumlah Gempa per Wilayah
+### 3.1 Gambar 1: Bar Chart: Jumlah Gempa per Wilayah
 
 *[Sisipkan screenshot Gambar 1]*
 
 **Yang ditampilkan:** jumlah kejadian gempa pada tujuh gugus kepulauan, diurutkan dari yang terbanyak. Batang tertinggi diberi warna merah agar fokus pembaca langsung tertuju ke sana.
 
-**Insight:** **Maluku mencatat 1.035 kejadian, atau 43,6% dari seluruh data** — hampir separuh gempa Indonesia terjadi di satu gugus kepulauan saja. Angka ini sejalan dengan posisi Maluku di titik pertemuan Lempeng Eurasia, Pasifik, dan Laut Filipina. Sebagai pembanding, Jawa hanya mencatat 140 kejadian dan Kalimantan 7 kejadian. Kalimantan yang berada jauh dari batas lempeng aktif praktis bebas dari gempa besar.
+**Insight:** **Maluku mencatat 1.035 kejadian, atau 43,6% dari seluruh data**, hampir separuh gempa Indonesia terjadi di satu gugus kepulauan saja. Angka ini sejalan dengan posisi Maluku di titik pertemuan Lempeng Eurasia, Pasifik, dan Laut Filipina. Sebagai pembanding, Jawa hanya mencatat 140 kejadian dan Kalimantan 7 kejadian. Kalimantan yang berada jauh dari batas lempeng aktif praktis bebas dari gempa besar.
 
 | Wilayah | Jumlah | Persentase |
 |---|---:|---:|
@@ -134,17 +131,17 @@ Bola berpindah otomatis dari satu gugus kepulauan ke gugus berikutnya setiap beb
 | Jawa | 140 | 5,9% |
 | Kalimantan | 7 | 0,3% |
 
-### 3.2 Gambar 2 — Line Chart: Tren Jumlah Gempa per Bulan
+### 3.2 Gambar 2: Line Chart: Tren Jumlah Gempa per Bulan
 
 *[Sisipkan screenshot Gambar 2]*
 
 **Yang ditampilkan:** jumlah kejadian per bulan selama 36 bulan, dipecah menjadi tiga seri menurut ambang kekuatan (M ≥ 4,5; M ≥ 5,0; M ≥ 6,0).
 
-**Insight:** rata-rata bulanan berada di angka 65,9 kejadian, namun distribusinya sangat tidak merata. **Puncak tertinggi terjadi pada Agustus 2026 dengan 266 kejadian, empat kali lipat rata-rata.** Setelah ditelusuri, 215 dari 266 kejadian tersebut berada di Bali & Nusa Tenggara — yaitu rentetan gempa susulan dari gempa utama **M 7,8 pada 14 Agustus 2026 di 66 km barat laut Ende**. Lonjakan kedua pada April 2026 (180 kejadian) juga merupakan rangkaian susulan dari gempa M 7,4 di timur Bitung.
+**Insight:** rata-rata bulanan berada di angka 65,9 kejadian, namun distribusinya sangat tidak merata. **Puncak tertinggi terjadi pada Agustus 2026 dengan 266 kejadian, empat kali lipat rata-rata.** Setelah ditelusuri, 215 dari 266 kejadian tersebut berada di Bali & Nusa Tenggara, yaitu rentetan gempa susulan dari gempa utama **M 7,8 pada 14 Agustus 2026 di 66 km barat laut Ende**. Lonjakan kedua pada April 2026 (180 kejadian) juga merupakan rangkaian susulan dari gempa M 7,4 di timur Bitung.
 
 Temuan ini penting: lonjakan pada grafik bulanan **bukan menunjukkan musim gempa**, melainkan menunjukkan terjadinya satu gempa besar yang diikuti ratusan gempa susulan. Jumlah kejadian per tahun juga meningkat (623 pada 2024; 708 pada 2025; 1.042 pada 2026), dan kenaikan 2026 sebagian besar disumbang oleh dua rentetan susulan tersebut.
 
-### 3.3 Gambar 3 — Doughnut Chart: Distribusi Kedalaman
+### 3.3 Gambar 3: Doughnut Chart: Distribusi Kedalaman
 
 *[Sisipkan screenshot Gambar 3]*
 
@@ -152,23 +149,22 @@ Temuan ini penting: lonjakan pada grafik bulanan **bukan menunjukkan musim gempa
 
 **Insight:** **76,7% gempa tergolong dangkal (kurang dari 70 km)**, 21,7% menengah, dan hanya 1,7% tergolong dalam. Kedalaman median hanya 35 km. Komposisi ini perlu diwaspadai karena pada magnitudo yang sama, gempa dangkal menghasilkan guncangan permukaan yang jauh lebih kuat dan merusak dibanding gempa dalam. Dominasi gempa dangkal mencerminkan karakter gempa Indonesia yang sebagian besar berasal dari zona subduksi dangkal dan sesar aktif di dekat permukaan.
 
-### 3.4 Gambar 4 — Scatter Plot: Magnitudo terhadap Kedalaman
+### 3.4 Gambar 4: Scatter Plot: Magnitudo terhadap Kedalaman
 
 *[Sisipkan screenshot Gambar 4]*
 
 **Yang ditampilkan:** sebaran 2.373 kejadian pada sumbu magnitudo (X) dan kedalaman (Y, dibalik sehingga permukaan berada di atas), diwarnai menurut kelas kedalaman.
 
-**Insight:** titik-titik menyebar hampir merata pada seluruh rentang kedalaman tanpa membentuk pola naik atau turun. **Koefisien korelasi Pearson antara magnitudo dan kedalaman hanya −0,04**, yang berarti praktis tidak ada hubungan linear di antara keduanya. Rata-rata magnitudo gempa dangkal 4,79 dan gempa dalam 4,83 — selisihnya tidak berarti. Dengan kata lain, **anggapan bahwa gempa yang lebih dalam pasti lebih kuat tidak terbukti pada data ini.** Yang menentukan dampak di permukaan justru kombinasi magnitudo dan kedalaman, bukan kedalaman semata.
+**Insight:** titik-titik menyebar hampir merata pada seluruh rentang kedalaman tanpa membentuk pola naik atau turun. **Koefisien korelasi Pearson antara magnitudo dan kedalaman hanya −0,04**, yang berarti praktis tidak ada hubungan linear di antara keduanya. Rata-rata magnitudo gempa dangkal 4,79 dan gempa dalam 4,83, selisihnya tidak berarti. Dengan kata lain, **anggapan bahwa gempa yang lebih dalam pasti lebih kuat tidak terbukti pada data ini.** Yang menentukan dampak di permukaan justru kombinasi magnitudo dan kedalaman, bukan kedalaman semata.
 
 Terlihat pula pengelompokan titik pada kedalaman 10 km dan 35 km. Ini adalah nilai baku yang dipakai USGS ketika kedalaman sebenarnya tidak dapat ditentukan dengan pasti, dan merupakan keterbatasan katalog yang perlu disebutkan.
 
-### 3.5 Tabel 1 — Sepuluh Guncangan Terkuat
+### 3.5 Tabel 1: Sepuluh Guncangan Terkuat
 
 *[Sisipkan screenshot Tabel 1]*
 
-Tabel ini mengikuti penyaring yang sedang aktif. Pada kondisi tanpa penyaring, gempa terkuat adalah **M 7,8 di 66 km barat laut Ende, Bali & Nusa Tenggara, pada 14 Agustus 2026** dengan kedalaman hanya 10 km — kombinasi magnitudo besar dan pusat dangkal yang paling berbahaya. Sepanjang periode pengamatan tercatat 26 gempa bermagnitudo 6 ke atas dan 2 gempa bermagnitudo 7 ke atas.
+Tabel ini mengikuti penyaring yang sedang aktif. Pada kondisi tanpa penyaring, gempa terkuat adalah **M 7,8 di 66 km barat laut Ende, Bali & Nusa Tenggara, pada 14 Agustus 2026** dengan kedalaman hanya 10 km, kombinasi magnitudo besar dan pusat dangkal yang paling berbahaya. Sepanjang periode pengamatan tercatat 26 gempa bermagnitudo 6 ke atas dan 2 gempa bermagnitudo 7 ke atas.
 
----
 
 ## 4. Interaktivitas & Animasi
 
@@ -181,7 +177,7 @@ Tabel ini mengikuti penyaring yang sedang aktif. Pada kondisi tanpa penyaring, g
 | **Tooltip saat hover** | Aktif di keempat chart. Tooltip bar menampilkan jumlah kejadian beserta persentasenya; tooltip scatter menampilkan nama lokasi, magnitudo, kedalaman, dan tanggal kejadian. Tooltip dikustomisasi melalui `Chart.defaults.plugins.tooltip` dan fungsi `callbacks`. |
 | **Filter dropdown wilayah** | Memilih satu gugus kepulauan. Seluruh chart, kelima angka kunci, tabel, dan kalimat insight dihitung ulang. |
 | **Filter dropdown tahun** | Membatasi data ke 2024, 2025, atau 2026. |
-| **Slider magnitudo minimum** | Rentang 4,5–7,0 dengan langkah 0,1, menyaring data secara langsung. |
+| **Slider magnitudo minimum** | Rentang 4,5 sampai 7,0 dengan langkah 0,1, menyaring data secara langsung. |
 | **Bola bumi dapat diputar** | Bola bumi pada bagian pembuka dapat diseret dengan tetikus maupun sentuhan. Siklus penyorotan otomatis berhenti sementara selama lima detik setelah pengguna melepas seretan. |
 | **Dropdown buatan sendiri** | Dropdown wilayah dan tahun dibuat ulang sebagai komponen tersendiri agar panel pilihannya ikut bertema gelap, lengkap dengan navigasi papan ketik (panah atas/bawah, Enter, Escape). Elemen `<select>` asli tetap dipertahankan sebagai sumber nilai demi aksesibilitas. |
 | **Toggle dataset** | Legenda Gambar 2 dapat diklik untuk menyembunyikan atau memunculkan kembali salah satu dari tiga garis. Memakai perilaku bawaan legenda Chart.js. |
@@ -195,12 +191,11 @@ Seluruh penyaring bekerja secara gabungan. Sebagai contoh, memilih wilayah Jawa 
 | Animasi | Penerapan |
 |---|---|
 | **Count-up number** | Kelima angka kunci dianimasikan oleh fungsi `countUp()` buatan sendiri menggunakan `requestAnimationFrame` dengan easing *ease-out cubic* selama 900 ms. Animasi berjalan saat halaman dimuat maupun setiap kali penyaring diubah, sehingga perubahan nilai terlihat jelas. |
-| **Animasi entrance Chart.js** | Keempat chart dianimasikan dengan `easeOutQuart` berdurasi 1.000–1.200 ms. Pada doughnut chart diaktifkan `animateRotate` dan `animateScale`. |
+| **Animasi entrance Chart.js** | Keempat chart dianimasikan dengan `easeOutQuart` berdurasi 1.000 sampai 1.200 ms. Pada doughnut chart diaktifkan `animateRotate` dan `animateScale`. |
 | **Rotasi dan perpindahan bola bumi** | Bola digambar ulang melalui `requestAnimationFrame`. Perpindahan dari satu wilayah ke wilayah berikutnya memakai easing *ease-in-out cubic* selama 1.500 ms, sedangkan saat menganggur bola hanyut perlahan dan dibatasi agar tidak keluar dari kawasan Nusantara. |
 | **CSS fade-in bertahap** | Setiap blok halaman muncul naik dengan `@keyframes rise` dan `animation-delay` bertingkat, sehingga halaman terbaca berurutan dari atas ke bawah. |
 | **Aksesibilitas** | Seluruh animasi CSS dimatikan otomatis bila sistem pengguna mengaktifkan `prefers-reduced-motion: reduce`. |
 
----
 
 ## 5. Deployment
 
@@ -213,7 +208,7 @@ Dashboard di-deploy ke **Vercel** pada paket gratis. Vercel dipilih karena proye
 1. Membuat repository publik di GitHub dan mengunggah seluruh berkas proyek (`index.html`, `style.css`, `app.js`, `data.js`, `README.md`).
 2. Masuk ke dashboard Vercel menggunakan akun GitHub.
 3. Memilih **Add New → Project**, lalu mengimpor repository yang baru dibuat.
-4. Membiarkan konfigurasi pada nilai bawaan — *Framework Preset* diisi **Other**, kolom *Build Command* dan *Output Directory* dikosongkan karena proyek statis.
+4. Membiarkan konfigurasi pada nilai bawaan, *Framework Preset* diisi **Other**, kolom *Build Command* dan *Output Directory* dikosongkan karena proyek statis.
 5. Menekan **Deploy** dan menunggu proses selesai.
 6. Menguji URL hasil deployment pada browser laptop dan pada telepon genggam menggunakan jaringan seluler untuk memastikan dashboard benar-benar dapat diakses publik, bukan hanya dari jaringan lokal.
 
@@ -226,7 +221,6 @@ Dashboard di-deploy ke **Vercel** pada paket gratis. Vercel dipilih karena proye
 
 Setiap perubahan yang didorong ke branch utama GitHub akan otomatis di-deploy ulang oleh Vercel.
 
----
 
 ## 6. Kesimpulan
 
@@ -259,7 +253,6 @@ Temuan yang paling tidak kami duga adalah poin kedua. Pada awalnya lonjakan Agus
 - Menyediakan **animasi lini masa** yang memutar sebaran gempa bulan demi bulan.
 - Menambahkan **tombol unduh data** dalam format CSV bagi pembaca yang ingin menganalisis sendiri.
 
----
 
 ## Lembar Deklarasi Penggunaan AI
 
@@ -276,10 +269,9 @@ Temuan yang paling tidak kami duga adalah poin kedua. Pada awalnya lonjakan Agus
 - Setiap baris wajib disertai **tangkapan layar percakapan** yang memperlihatkan nama platform AI, prompt yang diberikan, dan respons yang diterima.
 - Screenshot dilampirkan pada halaman terakhir laporan atau dikumpulkan terpisah dalam satu berkas bernama `Screenshot_AI_[NIM]`.
 
----
 
 ## Daftar Pustaka
 
-United States Geological Survey. (2026). *Earthquake Catalog — FDSN Event Web Service*. Diakses 12 Desember 2026, dari https://earthquake.usgs.gov/fdsnws/event/1/
+United States Geological Survey. (2026). *Earthquake Catalog, FDSN Event Web Service*. Diakses 12 Desember 2026, dari https://earthquake.usgs.gov/fdsnws/event/1/
 
 Chart.js Contributors. (2026). *Chart.js Documentation v4.4*. Diakses 12 Desember 2026, dari https://www.chartjs.org/docs/latest/

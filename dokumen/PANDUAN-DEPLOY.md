@@ -1,127 +1,70 @@
-# Panduan GitHub + Vercel: Kelompok 5
+# Panduan Deployment
 
-Dikerjakan oleh salah satu anggota saja, sisanya cukup jadi collaborator.
+Status terkini dan langkah yang tersisa.
 
+## 1. Repository GitHub (SUDAH SELESAI)
 
-## Bagian 1: Naikkan ke GitHub
+Repo publik sudah dibuat dan seluruh berkas sudah di-push.
 
-### 1. Buat repository
+| | |
+|---|---|
+| URL | https://github.com/zafiranurkamila/dashboard-gempa-indonesia |
+| Visibilitas | Public |
+| Branch | `main` |
 
-Buka https://github.com/new
+Seluruh commit tercatat atas nama akun GitHub kelompok sendiri. Tidak ada contributor lain yang ikut tercatat.
+
+Untuk mendorong perubahan berikutnya, cukup jalankan tiga perintah ini dari dalam folder proyek:
+
+```
+git add -A
+git commit -m "pesan perubahan"
+git push
+```
+
+## 2. Deployment Vercel (SISA TUGAS)
+
+1. Buka https://vercel.com lalu klik **Log In**, pilih **Continue with GitHub**
+2. Di dashboard klik **Add New...** lalu **Project**
+3. Cari `dashboard-gempa-indonesia`, klik **Import**
+   Bila repo tidak muncul, klik dulu **Adjust GitHub App Permissions** dan izinkan repo tersebut
+4. Pada halaman konfigurasi, jangan ubah apa pun:
 
 | Kolom | Isi |
 |---|---|
-| Repository name | `dashboard-gempa-indonesia` |
-| Description | `Dashboard visualisasi data interaktif gempa bumi Indonesia 2024-2026 - Proyek Akhir Visualisasi Data` |
-| Visibility | **Public** (wajib, sesuai ketentuan tugas) |
-| Add a README | **Jangan dicentang** (README sudah ada di folder) |
+| Framework Preset | Other |
+| Root Directory | `./` |
+| Build Command | kosongkan |
+| Output Directory | kosongkan |
+| Install Command | kosongkan |
 
-Klik **Create repository**.
+5. Klik **Deploy** lalu tunggu kira-kira satu menit
+6. Opsional: buka **Settings** lalu **Domains** untuk mengganti alamat menjadi `peta-guncangan-kelompok5.vercel.app`
 
-### 2. Push dari laptop
+Proyek ini statis murni sehingga tidak ada proses build yang bisa gagal. Bila muncul error, hampir pasti ada kolom pada langkah 4 yang terisi.
 
-Buka PowerShell di folder proyek, lalu jalankan perintah berikut satu per satu.
-Ganti `USERNAME` dengan username GitHub kalian.
+Setelah tersambung, setiap `git push` berikutnya otomatis memicu deployment ulang.
 
-```powershell
-cd "C:\Users\zafir\Downloads\Semester7\visdat\dashboard-gempa"
-```
+## 3. Mengisi URL ke Dokumen (SISA TUGAS)
 
-```powershell
-git init
-```
+Setelah URL Vercel jadi, ganti teks `https://NAMA-PROYEK.vercel.app` pada empat tempat berikut:
 
-```powershell
-git add .
-```
+| Berkas | Baris |
+|---|---|
+| `README.md` | bagian Demo |
+| `dokumen/LAPORAN.md` | halaman identitas dan bagian 5 Deployment |
+| `dokumen/SLIDE.md` | slide 1 dan slide 8 |
 
-```powershell
-git commit -m "Dashboard visualisasi gempa bumi Indonesia 2024-2026"
-```
+## 4. Pemeriksaan Sebelum Dikumpulkan
 
-```powershell
-git branch -M main
-```
+| Hal yang dicek | Keterangan |
+|---|---|
+| URL publik terbuka dari perangkat lain | Coba buka lewat data seluler, bukan wifi yang sama |
+| Keempat chart tampil | Bar, line, doughnut, scatter |
+| Tooltip muncul | Arahkan kursor ke salah satu batang |
+| Filter bekerja | Ubah wilayah, seluruh grafik ikut berubah |
+| Animasi berjalan | Angka menghitung naik saat halaman dimuat |
+| Tampilan ponsel rapi | Buka URL lewat ponsel langsung |
+| Screenshot bukti deployment | Harus memperlihatkan address bar berisi URL Vercel, bukan localhost |
 
-```powershell
-git remote add origin https://github.com/USERNAME/dashboard-gempa-indonesia.git
-```
-
-```powershell
-git push -u origin main
-```
-
-Kalau diminta login, pilih **Sign in with your browser**.
-
-### 3. Tambahkan anggota lain sebagai collaborator
-
-Repo → **Settings** → **Collaborators** → **Add people** → masukkan username GitHub tiap anggota.
-Ini penting supaya terlihat bahwa proyek dikerjakan bersama.
-
-> **Catatan:** commit dibuat atas nama akun GitHub kalian sendiri. Tidak ada contributor lain yang ikut tercatat.
-
-
-## Bagian 2: Deploy ke Vercel
-
-1. Buka https://vercel.com → **Sign Up** → **Continue with GitHub**.
-2. Di dashboard Vercel, klik **Add New...** → **Project**.
-3. Cari repo `dashboard-gempa-indonesia` → klik **Import**.
-4. Pada halaman konfigurasi, biarkan semuanya apa adanya:
-
-   | Kolom | Isi |
-   |---|---|
-   | Framework Preset | **Other** |
-   | Root Directory | `./` |
-   | Build Command | **kosongkan** |
-   | Output Directory | **kosongkan** |
-   | Install Command | **kosongkan** |
-
-5. Klik **Deploy**, tunggu kira-kira satu menit.
-6. Setelah muncul layar ucapan selamat, klik **Continue to Dashboard** → salin URL-nya.
-
-### Mengganti nama URL
-
-Project → **Settings** → **Domains** → ubah jadi misalnya:
-
-```
-peta-guncangan-kelompok5.vercel.app
-```
-
-
-## Bagian 3: Wajib diuji sebelum presentasi
-
-- [ ] Buka URL di **laptop**, keempat chart muncul
-- [ ] Buka URL di **HP memakai kuota, bukan WiFi kampus**, ini bukti benar-benar online
-- [ ] Coba **filter wilayah**, **filter tahun**, dan **slider magnitudo**, semua angka ikut berubah
-- [ ] **Hover/ketuk chart**, tooltip muncul
-- [ ] **Klik legenda** pada line chart, garis hilang lalu muncul lagi
-- [ ] Minta **satu teman di luar kelompok** membuka URL-nya
-
-
-## Bagian 4: Jangan lupa diperbarui
-
-Setelah URL jadi, ganti teks `https://NAMA-PROYEK.vercel.app` dan `https://github.com/zafiranurkamila/dashboard-gempa-indonesia` di tiga berkas:
-
-1. `README.md`
-2. `dokumen/LAPORAN.md`
-3. `dokumen/SLIDE.md`
-
-Lalu push ulang:
-
-```powershell
-git add . ; git commit -m "Perbarui URL dashboard" ; git push
-```
-
-Vercel akan otomatis deploy ulang setiap kali ada push ke `main`.
-
-
-## Checklist Pengumpulan
-
-| Dokumen | Status | Kapan |
-|---|---|---|
-| Link URL dashboard | | Hari 14, harus live |
-| Repository GitHub publik | | Hari 14 pagi |
-| README.md | | sudah ada, tinggal isi URL |
-| Laporan PDF 4 sampai 6 halaman | | Hari 14 pagi ke LMS |
-| Slide presentasi maks. 8 slide | | saat presentasi |
-| Lembar deklarasi AI + screenshot prompt | | menyatu di laporan |
+Screenshot localhost tidak diterima sebagai bukti deployment dan membuat komponen tersebut bernilai nol.
